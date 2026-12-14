@@ -1,0 +1,160 @@
+
+<div class="terminal-window">
+  <div class="topbar">
+    <span class="dot red"></span>
+    <span class="dot yellow"></span>
+    <span class="dot green"></span>
+    <span class="title">SYSTEM TERMINAL v4.0</span>
+  </div>
+
+  <div id="terminal"></div>
+  <div class="cursor">_</div>
+</div>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #020605;
+  color: #0a9542;
+  font-family: monospace;
+  padding: 12px;
+}
+
+.terminal-window {
+  background: #030907;
+  border: 1px solid #087a37;
+  border-radius: 8px;
+  padding: 15px;
+  min-height: 90vh;
+  box-shadow: 0 0 20px #00ff3322;
+}
+
+.topbar {
+  border-bottom: 1px solid #14552c;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.red { background: #ce1515; }
+.yellow { background: #ffcc44; }
+.green { background: #0d8e41; }
+
+.title {
+  margin-left: 12px;
+}
+
+#terminal {
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.success { color: #017c32; }
+.warning { color: #d5a219; }
+.info { color: #ce1515; }
+
+.cursor {
+  display: inline-block;
+  animation: blink 0.7s infinite;
+  font-weight: bold;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+</style>
+
+<script>
+const terminal = document.getElementById("terminal");
+
+function wait(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function timestamp() {
+  return new Date().toLocaleTimeString();
+}
+
+async function typeLine(text, color = "") {
+  const line = document.createElement("div");
+  if (color) line.className = color;
+  terminal.appendChild(line);
+
+  const prefix = "[" + timestamp() + "] ";
+  const fullText = prefix + text;
+
+  for (let char of fullText) {
+    line.textContent += char;
+    await wait(18);
+  }
+
+  terminal.scrollTop = terminal.scrollHeight;
+}
+
+async function loading(label) {
+  const line = document.createElement("div");
+  terminal.appendChild(line);
+
+  for (let i = 0; i <= 100; i += 5) {
+    line.textContent = label + " [" +
+      "█".repeat(i / 5) +
+      "░".repeat(20 - i / 5) +
+      "] " + i + "%";
+
+    await wait(100);
+  }
+}
+
+async function run() {
+  await typeLine("Bypassing Firewall...");
+  await wait(600);
+
+  await typeLine("Loading visual simulation...", "info");
+  await loading("SYSTEM BOOT");
+
+  await typeLine("Connection simulation established", "success");
+  await wait(500);
+
+  await typeLine("Injecting Virus...");
+  await loading("INJECTING MALWARE");
+
+  await typeLine("Turn off all device security...");
+  await loading("SECURITY OFF");
+
+  await typeLine("Virus Spreading...");
+  await wait(700);
+
+  await typeLine("Malware Spreading...", "info");
+  await loading("SYSTEM REBOOT");
+
+  await typeLine("--------------------------------");
+  await typeLine("SYSTEM STATUS: COMPLETE", "success");
+  await typeLine("SECURITY STATUS: NONE", "warning");
+  await typeLine("--------------------------------");
+
+  await wait(1200);
+
+  await typeLine("");
+  await typeLine("You Have Been Hack By Hiragi16", "success");
+  await typeLine("⚠️Warning⚠️");
+  await typeLine("Your device is full of virus.");
+  await typeLine ("Please Reboot System Now!!!")
+} 
+
+
+run();
+</script>
